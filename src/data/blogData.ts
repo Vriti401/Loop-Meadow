@@ -45,6 +45,7 @@ export interface BrandDetails {
   tagline: string;
   makerNote: string;
   founderHeading: string;
+  founderName?: string;
   founderIntro: string;
 }
 
@@ -119,6 +120,7 @@ export const DEFAULT_BRAND_DETAILS: BrandDetails = {
   tagline: 'Thoughtfully hand-crocheted pieces made slowly for everyday comfort.',
   makerNote: 'Written and shaped stitch by stitch with patience, care, and respect for natural craft.',
   founderHeading: 'Meet the Maker',
+  founderName: 'Vriti Parekh',
   founderIntro:
     'Every handmade creation begins with a little imagination and a lot of care. Our crochet collection celebrates creativity through thoughtfully designed flowers, accessories, plushies, and personalized gifting experiences.',
 };

@@ -979,6 +979,18 @@ export function BlogAdminView({
               </label>
 
               <label className="flex flex-col gap-1.5">
+                <span className="text-label-sm uppercase text-ink">Maker Name</span>
+                <input
+                  type="text"
+                  value={brandDraft.founderName ?? 'Vriti Parekh'}
+                  onChange={(e) =>
+                    setBrandDraft({ ...brandDraft, founderName: e.target.value })
+                  }
+                  className="px-3.5 py-2 bg-light-surface border border-light-outline-variant text-body-sm text-ink"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
                 <span className="text-label-sm uppercase text-ink">Maker Introduction</span>
                 <textarea
                   rows={4}

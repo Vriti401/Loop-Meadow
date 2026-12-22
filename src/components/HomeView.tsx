@@ -47,17 +47,20 @@ export function HomeView({
   // Inline editable Meet the Maker state
   const [editingMaker, setEditingMaker] = useState(false);
   const [makerHeadingDraft, setMakerHeadingDraft] = useState(brandDetails.founderHeading);
+  const [makerNameDraft, setMakerNameDraft] = useState(brandDetails.founderName || 'Vriti Parekh');
   const [makerIntroDraft, setMakerIntroDraft] = useState(brandDetails.founderIntro);
 
   useEffect(() => {
     setMakerHeadingDraft(brandDetails.founderHeading);
+    setMakerNameDraft(brandDetails.founderName || 'Vriti Parekh');
     setMakerIntroDraft(brandDetails.founderIntro);
-  }, [brandDetails.founderHeading, brandDetails.founderIntro]);
+  }, [brandDetails.founderHeading, brandDetails.founderName, brandDetails.founderIntro]);
 
   const handleSaveMakerInline = () => {
     onSaveBrandDetails({
       ...brandDetails,
       founderHeading: makerHeadingDraft.trim() || 'Meet the Maker',
+      founderName: makerNameDraft.trim() || 'Vriti Parekh',
       founderIntro:
         makerIntroDraft.trim() ||
         'Every handmade creation begins with a little imagination and a lot of care. Our crochet collection celebrates creativity through thoughtfully designed flowers, accessories, plushies, and personalized gifting experiences.',
@@ -94,11 +97,11 @@ export function HomeView({
                 {/* Primary arch frame with exact uploaded portrait */}
                 <div className="relative aspect-[4/5] overflow-hidden rounded-t-[7.5rem] rounded-b-[1.75rem] border-[6px] border-white/95 bg-light-surface-container-low shadow-[0_22px_50px_-20px_rgba(88,65,61,0.34)] animate-portrait-float">
                   <img
-                    src="/assets/aistudio/WhatsApp_Image_2026-12-21_at_11.22.40_AM_d1bbde86.jpeg"
-                    alt="Portrait of the maker smiling warmly with glasses and shoulder-length wavy dark hair"
+                    src="/assets/aistudio/WhatsApp_Image_2026-12-22_at_8.10.02_AM_543e7215.jpeg"
+                    alt="Vriti Parekh, founder and crochet maker, smiling warmly in golden sunlight with glasses and wavy shoulder-length dark hair"
                     loading="eager"
                     decoding="sync"
-                    className="w-full h-full object-cover object-[52%_18%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                   {/* Subtle warm sunlit rim vignette without altering face */}
                   <div
@@ -155,15 +158,26 @@ export function HomeView({
 
               {editingMaker ? (
                 <div className="w-full flex flex-col gap-4 rounded-2xl border border-ink/12 bg-white/85 backdrop-blur-sm p-6 shadow-[0_12px_32px_-18px_rgba(88,65,61,0.2)] text-left">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-label-sm text-ink">Heading</span>
-                    <input
-                      type="text"
-                      value={makerHeadingDraft}
-                      onChange={(e) => setMakerHeadingDraft(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl bg-light-surface-container-lowest border border-ink/15 font-editorial text-headline-sm text-ink"
-                    />
-                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label className="flex flex-col gap-1.5">
+                      <span className="text-label-sm text-ink">Heading</span>
+                      <input
+                        type="text"
+                        value={makerHeadingDraft}
+                        onChange={(e) => setMakerHeadingDraft(e.target.value)}
+                        className="px-4 py-2.5 rounded-xl bg-light-surface-container-lowest border border-ink/15 font-editorial text-headline-sm text-ink"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="text-label-sm text-ink">Maker Name</span>
+                      <input
+                        type="text"
+                        value={makerNameDraft}
+                        onChange={(e) => setMakerNameDraft(e.target.value)}
+                        className="px-4 py-2.5 rounded-xl bg-light-surface-container-lowest border border-ink/15 font-body text-body-md text-ink"
+                      />
+                    </label>
+                  </div>
                   <label className="flex flex-col gap-1.5">
                     <span className="text-label-sm text-ink">Introduction</span>
                     <textarea
@@ -186,6 +200,7 @@ export function HomeView({
                       type="button"
                       onClick={() => {
                         setMakerHeadingDraft(brandDetails.founderHeading);
+                        setMakerNameDraft(brandDetails.founderName || 'Vriti Parekh');
                         setMakerIntroDraft(brandDetails.founderIntro);
                         setEditingMaker(false);
                       }}
@@ -197,9 +212,20 @@ export function HomeView({
                 </div>
               ) : (
                 <>
-                  <h2 className="font-editorial text-[38px] leading-[1.08] sm:text-[48px] lg:text-[54px] font-medium tracking-[-0.025em] text-ink text-balance animate-hero-rise">
-                    {brandDetails.founderHeading || 'Meet the Maker'}
-                  </h2>
+                  <div className="flex flex-col gap-2 items-center lg:items-start animate-hero-rise">
+                    <h2 className="font-editorial text-[38px] leading-[1.08] sm:text-[48px] lg:text-[54px] font-medium tracking-[-0.025em] text-ink text-balance">
+                      {brandDetails.founderHeading || 'Meet the Maker'}
+                    </h2>
+                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-0.5">
+                      <span className="font-editorial-italic text-[22px] sm:text-[25px] leading-tight text-light-primary">
+                        {brandDetails.founderName || 'Vriti Parekh'}
+                      </span>
+                      <span aria-hidden="true" className="text-light-primary/50">·</span>
+                      <span className="text-[14px] text-light-on-surface-variant">
+                        Founder &amp; Crochet Maker
+                      </span>
+                    </div>
+                  </div>
 
                   <p className="font-body text-[17px] sm:text-[18px] leading-[1.78] text-light-on-surface-variant text-pretty max-w-[56ch] animate-hero-rise-delay-1">
                     {brandDetails.founderIntro ||
@@ -226,22 +252,12 @@ export function HomeView({
                   <span>Explore Our Story</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
-
-                <button
-                  type="button"
-                  onClick={onOpenHamperBuilder}
-                  className="lm-btn-sheen inline-flex items-center justify-center gap-2 rounded-full border border-ink/12 px-6 py-3.5 font-label text-[15px] text-ink shadow-[0_8px_20px_-14px_rgba(88,65,61,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 whitespace-nowrap shrink-0 cursor-pointer"
-                  style={{ backgroundColor: 'rgba(236, 227, 246, 0.9)' }}
-                >
-                  <Gift className="w-4 h-4" aria-hidden="true" />
-                  <span>Build a Gift Hamper</span>
-                </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Gentle curved transition wave into the next section */}
+        {/* Gentle curved transition wave into Curated Collections */}
         <svg
           aria-hidden="true"
           className="block w-full h-8 sm:h-11 -mb-[1px] pointer-events-none"
@@ -251,121 +267,6 @@ export function HomeView({
         >
           <path
             d="M0 24 C 360 54, 1080 -6, 1440 26 L 1440 48 L 0 48 Z"
-            fill="#FEF7F2"
-          />
-        </svg>
-      </section>
-
-      {/* =================================================================
-          HANDMADE WITH LOVE, CREATED FOR YOU — POETIC CENTERPIECE BANNER
-          ================================================================= */}
-      <section className="relative w-full overflow-hidden lm-meadow-bg border-b border-ink/10">
-        <CrochetMotionAccents variant="meadow" />
-
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-8 py-16 sm:py-24 lg:py-28">
-          <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-            {/* Delicate spinning crochet blossom emblem */}
-            <svg
-              aria-hidden="true"
-              className="w-11 h-11 animate-spin-whisper opacity-90"
-              viewBox="0 0 48 48"
-              fill="none"
-            >
-              <g stroke="#972B19" strokeOpacity="0.35" strokeWidth="1">
-                {Array.from({ length: 6 }).map((_, idx) => (
-                  <ellipse
-                    key={idx}
-                    cx="24"
-                    cy="11"
-                    rx="4.8"
-                    ry="8.5"
-                    fill={idx % 2 === 0 ? '#F7DCDA' : '#ECE3F6'}
-                    transform={`rotate(${idx * 60} 24 24)`}
-                  />
-                ))}
-                <circle cx="24" cy="24" r="5" fill="#F4B942" />
-              </g>
-            </svg>
-
-            <span className="text-[13px] tracking-[0.06em] font-medium text-light-primary animate-hero-rise">
-              Handmade Crochet Gifting Studio
-            </span>
-
-            <h1 className="font-editorial text-[40px] leading-[1.08] sm:text-[56px] lg:text-[64px] font-medium tracking-[-0.03em] text-ink text-balance animate-hero-rise">
-              Handmade{' '}
-              <span className="font-editorial-italic font-normal text-light-primary">
-                with Love,
-              </span>{' '}
-              <br className="hidden sm:inline" />
-              Created for You
-            </h1>
-
-            <p className="font-body text-[17px] sm:text-[19px] text-light-on-surface-variant text-pretty max-w-[54ch] leading-[1.72] animate-hero-rise-delay-1">
-              Discover beautiful crochet creations, personalized gifts, and thoughtfully crafted
-              hampers made for every special occasion.
-            </p>
-
-            {/* Decorative stitch-and-blossom divider */}
-            <div className="flex items-center justify-center gap-3 w-48 py-1 opacity-70" aria-hidden="true">
-              <span className="flex-1 border-t border-dashed border-light-primary/45" />
-              <svg className="w-3.5 h-3.5 text-light-primary" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
-              </svg>
-              <span className="flex-1 border-t border-dashed border-light-primary/45" />
-            </div>
-
-            {/* Three Primary Actions */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1 animate-hero-rise-delay-2">
-              <button
-                type="button"
-                onClick={() => onGoToCatalogue({ cat: 'all' })}
-                className="lm-btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-ink text-light-surface px-7 py-3.5 font-label text-[15px] shadow-[0_12px_24px_-12px_rgba(28,28,23,0.42)] transition-all duration-200 hover:bg-light-primary hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Explore Collection</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenHamperBuilder}
-                className="lm-btn-sheen inline-flex items-center justify-center gap-2 rounded-full border border-ink/12 px-6 py-3.5 font-label text-[15px] text-ink shadow-[0_8px_20px_-14px_rgba(151,43,25,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 whitespace-nowrap shrink-0 cursor-pointer"
-                style={{ backgroundColor: 'var(--color-blush)' }}
-              >
-                <Gift className="w-4 h-4" aria-hidden="true" />
-                <span>Create Your Own Hamper</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenStory}
-                className="group inline-flex items-center justify-center gap-1.5 px-4 py-3 font-label text-[15px] text-ink border-b border-ink/60 hover:text-light-primary hover:border-light-primary transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Our Story</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Quiet Handmade Highlights (unboxed metadata) */}
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-light-on-surface-variant pt-3 animate-hero-rise-delay-2">
-              <span>Pastel gift hampers</span>
-              <span aria-hidden="true" className="text-light-primary/60">·</span>
-              <span>Crochet flowers &amp; plushies</span>
-              <span aria-hidden="true" className="text-light-primary/60">·</span>
-              <span>Personalized notes included</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Soft bottom wave transitioning cleanly into the curated collections */}
-        <svg
-          aria-hidden="true"
-          className="block w-full h-8 sm:h-10 -mb-[1px] pointer-events-none"
-          viewBox="0 0 1440 44"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <path
-            d="M0 18 C 320 48, 720 0, 1080 30 C 1260 44, 1380 28, 1440 20 L 1440 44 L 0 44 Z"
             fill="#FDF9F1"
           />
         </svg>
@@ -812,6 +713,135 @@ export function HomeView({
             </button>
           ))}
         </div>
+      </section>
+
+      {/* =================================================================
+          HANDMADE WITH LOVE, CREATED FOR YOU — CLOSING CENTERPIECE BANNER
+          ================================================================= */}
+      <section className="relative w-full overflow-hidden lm-meadow-bg border-t border-ink/10">
+        {/* Soft top wave transitioning smoothly from the Pattern & Care Library */}
+        <svg
+          aria-hidden="true"
+          className="block w-full h-8 sm:h-10 -mt-[1px] pointer-events-none"
+          viewBox="0 0 1440 44"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <path
+            d="M0 0 L 1440 0 L 1440 16 C 1180 42, 820 4, 480 28 C 240 42, 90 22, 0 16 Z"
+            fill="#FDF9F1"
+          />
+        </svg>
+
+        <CrochetMotionAccents variant="meadow" />
+
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-8 py-16 sm:py-24 lg:py-28">
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+            {/* Delicate spinning crochet blossom emblem */}
+            <svg
+              aria-hidden="true"
+              className="w-11 h-11 animate-spin-whisper opacity-90"
+              viewBox="0 0 48 48"
+              fill="none"
+            >
+              <g stroke="#972B19" strokeOpacity="0.35" strokeWidth="1">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <ellipse
+                    key={idx}
+                    cx="24"
+                    cy="11"
+                    rx="4.8"
+                    ry="8.5"
+                    fill={idx % 2 === 0 ? '#F7DCDA' : '#ECE3F6'}
+                    transform={`rotate(${idx * 60} 24 24)`}
+                  />
+                ))}
+                <circle cx="24" cy="24" r="5" fill="#F4B942" />
+              </g>
+            </svg>
+
+            <span className="text-[13px] tracking-[0.06em] font-medium text-light-primary">
+              Handmade Crochet Gifting Studio
+            </span>
+
+            <h1 className="font-editorial text-[40px] leading-[1.08] sm:text-[56px] lg:text-[64px] font-medium tracking-[-0.03em] text-ink text-balance">
+              Handmade{' '}
+              <span className="font-editorial-italic font-normal text-light-primary">
+                with Love,
+              </span>{' '}
+              <br className="hidden sm:inline" />
+              Created for You
+            </h1>
+
+            <p className="font-body text-[17px] sm:text-[19px] text-light-on-surface-variant text-pretty max-w-[54ch] leading-[1.72]">
+              Discover beautiful crochet creations, personalized gifts, and thoughtfully crafted
+              hampers made for every special occasion.
+            </p>
+
+            {/* Decorative stitch-and-blossom divider */}
+            <div className="flex items-center justify-center gap-3 w-48 py-1 opacity-70" aria-hidden="true">
+              <span className="flex-1 border-t border-dashed border-light-primary/45" />
+              <svg className="w-3.5 h-3.5 text-light-primary" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+              </svg>
+              <span className="flex-1 border-t border-dashed border-light-primary/45" />
+            </div>
+
+            {/* Three Primary Actions */}
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onClick={() => onGoToCatalogue({ cat: 'all' })}
+                className="lm-btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-ink text-light-surface px-7 py-3.5 font-label text-[15px] shadow-[0_12px_24px_-12px_rgba(28,28,23,0.42)] transition-all duration-200 hover:bg-light-primary hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Explore Collection</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenHamperBuilder}
+                className="lm-btn-sheen inline-flex items-center justify-center gap-2 rounded-full border border-ink/12 px-6 py-3.5 font-label text-[15px] text-ink shadow-[0_8px_20px_-14px_rgba(151,43,25,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 whitespace-nowrap shrink-0 cursor-pointer"
+                style={{ backgroundColor: 'var(--color-blush)' }}
+              >
+                <Gift className="w-4 h-4" aria-hidden="true" />
+                <span>Create Your Own Hamper</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenStory}
+                className="group inline-flex items-center justify-center gap-1.5 px-4 py-3 font-label text-[15px] text-ink border-b border-ink/60 hover:text-light-primary hover:border-light-primary transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Our Story</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Quiet Handmade Highlights (unboxed metadata) */}
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-light-on-surface-variant pt-3">
+              <span>Pastel gift hampers</span>
+              <span aria-hidden="true" className="text-light-primary/60">·</span>
+              <span>Crochet flowers &amp; plushies</span>
+              <span aria-hidden="true" className="text-light-primary/60">·</span>
+              <span>Personalized notes included</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Soft bottom wave transitioning smoothly into the footer */}
+        <svg
+          aria-hidden="true"
+          className="block w-full h-8 sm:h-10 -mb-[1px] pointer-events-none"
+          viewBox="0 0 1440 44"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <path
+            d="M0 18 C 320 48, 720 0, 1080 30 C 1260 44, 1380 28, 1440 20 L 1440 44 L 0 44 Z"
+            fill="#F7F3EB"
+          />
+        </svg>
       </section>
     </main>
   );

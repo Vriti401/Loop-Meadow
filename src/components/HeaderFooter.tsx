@@ -13,14 +13,18 @@ interface HeaderProps {
 export function SiteHeader({ route, bagCount, onNavigate, onOpenSearch, onOpenBag }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems: { key: RouteKey; label: string }[] = [
-    { key: 'home', label: 'Home' },
-    { key: 'catalogue', label: 'Catalogue' },
-    { key: 'patterns', label: 'Patterns & Care' },
-    { key: 'blog', label: 'Blog' },
+  const navItems: { key: RouteKey; label: string; href: string }[] = [
+    { key: 'home', label: 'Home', href: '/' },
+    { key: 'catalogue', label: 'Catalogue', href: '/catalogue' },
+    { key: 'patterns', label: 'Patterns & Care', href: '/patterns' },
+    { key: 'blog', label: 'Blog', href: '/blog' },
   ];
 
-  const handleNav = (key: RouteKey) => {
+  const handleNav = (key: RouteKey, event?: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) {
+      return;
+    }
+    event?.preventDefault();
     setMobileMenuOpen(false);
     onNavigate(key);
   };
@@ -46,29 +50,29 @@ export function SiteHeader({ route, bagCount, onNavigate, onOpenSearch, onOpenBa
         />
 
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4 md:gap-8">
-          <button
-            type="button"
-            onClick={() => handleNav('home')}
+          <a
+            href="/"
+            onClick={(e) => handleNav('home', e)}
             className="font-editorial text-[24px] sm:text-[26px] leading-none font-semibold tracking-[-0.02em] text-ink whitespace-nowrap shrink-0 text-left cursor-pointer transition-colors hover:text-light-primary"
           >
             Loop &amp; Meadow
-          </button>
+          </a>
 
           <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
             {navItems.map((item) => {
               const active = route === item.key;
               return (
-                <button
+                <a
                   key={item.key}
-                  type="button"
-                  onClick={() => handleNav(item.key)}
+                  href={item.href}
+                  onClick={(e) => handleNav(item.key, e)}
                   aria-current={active ? 'page' : undefined}
                   className={`lm-nav-link font-label text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer py-0.5 ${
                     active ? 'text-ink' : 'text-light-on-surface-variant hover:text-ink'
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -138,10 +142,10 @@ export function SiteHeader({ route, bagCount, onNavigate, onOpenSearch, onOpenBa
             {navItems.map((item) => {
               const active = route === item.key;
               return (
-                <button
+                <a
                   key={item.key}
-                  type="button"
-                  onClick={() => handleNav(item.key)}
+                  href={item.href}
+                  onClick={(e) => handleNav(item.key, e)}
                   aria-current={active ? 'page' : undefined}
                   className={`w-full text-left px-5 py-3.5 font-label text-label-lg flex items-center justify-between transition-colors ${
                     active
@@ -153,7 +157,7 @@ export function SiteHeader({ route, bagCount, onNavigate, onOpenSearch, onOpenBa
                   {active && (
                     <span className="text-label-sm text-light-primary">Viewing</span>
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -188,61 +192,89 @@ export function SiteFooter({ onNavigate, onOpenCustomOrder, onOpenBlogAdmin }: F
 
         <div className="flex flex-col gap-2 items-start">
           <span className="text-label-sm uppercase text-light-primary mb-1">SHOP</span>
-          <button
-            type="button"
-            onClick={() => onNavigate('catalogue', { cat: 'all' })}
+          <a
+            href="/catalogue"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('catalogue', { cat: 'all' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             All Crochet
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('catalogue', { cat: 'bags' })}
+          </a>
+          <a
+            href="/catalogue"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('catalogue', { cat: 'bags' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Bags &amp; Totes
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('catalogue', { cat: 'wearables' })}
+          </a>
+          <a
+            href="/catalogue"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('catalogue', { cat: 'wearables' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Wearables
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('catalogue', { cat: 'amigurumi' })}
+          </a>
+          <a
+            href="/catalogue"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('catalogue', { cat: 'amigurumi' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Amigurumi Plush
-          </button>
+          </a>
         </div>
 
         <div className="flex flex-col gap-2 items-start">
           <span className="text-label-sm uppercase text-light-primary mb-1">
             LIBRARY &amp; CARE
           </span>
-          <button
-            type="button"
-            onClick={() => onNavigate('patterns', { topic: 'all' })}
+          <a
+            href="/patterns"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('patterns', { topic: 'all' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Pattern Library (6)
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('patterns', { topic: 'care' })}
+          </a>
+          <a
+            href="/patterns"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('patterns', { topic: 'care' });
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Washing &amp; Blocking
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('blog')}
+          </a>
+          <a
+            href="/blog"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onNavigate('blog');
+            }}
             className="font-body text-body-sm text-ink hover:underline cursor-pointer"
           >
             Crochet Blog
-          </button>
+          </a>
           <button
             type="button"
             onClick={onOpenBlogAdmin}

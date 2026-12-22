@@ -167,6 +167,7 @@ export default function App() {
 
   // Dynamic SEO tags (title, meta description, canonical, OG, JSON-LD)
   useBlogSeo({
+    route,
     isBlogSection: route === 'blog',
     article: activeArticle,
   });
@@ -204,15 +205,19 @@ export default function App() {
   }, [brandDetails]);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const syncFromUrl = () => {
       const parsed = parseHashRoute();
       setRoute(parsed.route);
       setBlogSlug(parsed.blogSlug);
       setBlogAdmin(parsed.blogAdmin);
       if (!parsed.blogAdmin) setEditPostId(null);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   const showToast = useCallback((message: string) => {
@@ -244,9 +249,9 @@ export default function App() {
       setBlogAdmin(false);
       setEditPostId(null);
 
-      const nextHash = nextRoute === 'home' ? '#/' : `#/${nextRoute}`;
-      if (window.location.hash !== nextHash) {
-        window.location.hash = nextHash;
+      const nextPath = nextRoute === 'home' ? '/' : `/${nextRoute}`;
+      if (window.location.pathname !== nextPath || window.location.hash) {
+        window.history.pushState({}, '', nextPath);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -258,9 +263,9 @@ export default function App() {
     setBlogSlug(slug);
     setBlogAdmin(false);
     setEditPostId(null);
-    const nextHash = `#/blog/${encodeURIComponent(slug)}`;
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
+    const nextPath = `/blog/${encodeURIComponent(slug)}`;
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({}, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -270,9 +275,9 @@ export default function App() {
     setBlogSlug(null);
     setBlogAdmin(true);
     setEditPostId(postIdToEdit ?? null);
-    const nextHash = '#/blog/admin';
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
+    const nextPath = '/blog/admin';
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({}, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);

@@ -59,7 +59,9 @@ interface ParsedRoute {
 }
 
 function parseHashRoute(): ParsedRoute {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  const hashRaw = window.location.hash.replace(/^#\/?/, '').trim();
+  const pathRaw = window.location.pathname.replace(/^\/+|\/+$/g, '').trim();
+  const raw = hashRaw || pathRaw;
   const [first, second] = raw.split('/');
   const head = (first || '').toLowerCase();
 

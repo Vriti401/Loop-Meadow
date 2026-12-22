@@ -233,8 +233,7 @@ export function BlogAdminView({
     setEditingPost(null);
   }
 
-  const origin =
-    typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '';
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const liveSitemapXml = buildSitemapXml(posts, origin);
 
   const handleDownloadSitemap = () => {

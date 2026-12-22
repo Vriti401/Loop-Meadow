@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://loop-meadow-2dqy7c7eb-vriti401.vercel.app/sitemap.xml

@@ -821,10 +821,10 @@ export function buildSitemapXml(posts: BlogPost[], baseOrigin: string): string {
     .sort((a, b) => a.order - b.order);
 
   const staticEntries = [
-    { loc: `${cleanBase}/#/`, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${cleanBase}/#/catalogue`, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${cleanBase}/#/patterns`, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${cleanBase}/#/blog`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${cleanBase}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${cleanBase}/catalogue`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${cleanBase}/patterns`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${cleanBase}/blog`, changefreq: 'weekly', priority: '0.9' },
   ];
 
   const lines = [
@@ -836,7 +836,7 @@ export function buildSitemapXml(posts: BlogPost[], baseOrigin: string): string {
     ),
     ...published.map(
       (post) =>
-        `  <url>\n    <loc>${cleanBase}/#/blog/${post.slug}</loc>\n    <lastmod>${post.updatedDate || post.publishedDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.85</priority>\n  </url>`
+        `  <url>\n    <loc>${cleanBase}/blog/${post.slug}</loc>\n    <lastmod>${post.updatedDate || post.publishedDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.85</priority>\n  </url>`
     ),
     '</urlset>',
   ];

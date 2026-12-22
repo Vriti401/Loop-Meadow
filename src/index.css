@@ -1,0 +1,569 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Brand & Editorial Accent Swatches */
+  --color-marigold: #F4B942;
+  --color-sage: #9CC0A7;
+  --color-coral: #F28B76;
+  --color-periwinkle: #A4C9FB;
+  --color-butter: #FFE599;
+  --color-ink: #1C1C17;
+  --color-success: #2D6A4F;
+  --color-on-success: #FFFFFF;
+
+  /* Light Surface & Role Tokens */
+  --color-light-primary: #972B19;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B8432E;
+  --color-light-on-primary-container: #FFE6E1;
+  --color-light-secondary: #7C5800;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEC24A;
+  --color-light-on-secondary-container: #1C1C17;
+  --color-light-tertiary: #2E547F;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #476C98;
+  --color-light-on-tertiary-container: #E1ECFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FDF9F1;
+  --color-light-on-background: #1C1C17;
+  --color-light-surface: #FDF9F1;
+  --color-light-surface-dim: #DDDAD2;
+  --color-light-surface-bright: #FDF9F1;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F7F3EB;
+  --color-light-surface-container: #F1EDE6;
+  --color-light-surface-container-high: #ECE8E0;
+  --color-light-surface-container-highest: #E6E2DA;
+  --color-light-on-surface: #1C1C17;
+  --color-light-surface-variant: #FCDBD5;
+  --color-light-on-surface-variant: #58413D;
+  --color-light-outline: #8B716C;
+  --color-light-outline-variant: #1C1C17;
+  --color-light-inverse-surface: #31302B;
+  --color-light-inverse-on-surface: #F4F0E8;
+  --color-light-inverse-primary: #FFB4A5;
+
+  /* Typography */
+  --font-display: "Archivo", sans-serif;
+  --font-headline: "Archivo", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --font-label: "Hanken Grotesk", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Motion Curves & Durations */
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-light-primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Type-scale utility classes matching Stitch design tokens */
+.text-display-lg {
+  font-size: 56px;
+  line-height: 60px;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+}
+
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+
+.text-display-md {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.8px;
+  font-weight: 700;
+}
+
+.text-display-md-mobile {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.text-headline-sm {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes lm-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: lm-slide-in-right 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: lm-fade-in 160ms ease-out forwards;
+}
+
+/* Soft pastel crochet hero tokens */
+:root {
+  --color-blush: #F7DCDA;
+  --color-blush-soft: #FCF0EE;
+  --color-blush-deep: #D48C87;
+  --color-lavender: #ECE3F6;
+  --color-lavender-soft: #F5F1FB;
+  --color-lavender-deep: #9681BC;
+  --color-sage-soft: #DFECE2;
+  --color-sage-deep: #6C9377;
+  --color-cream-warm: #FFFBF4;
+  --font-editorial: "Fraunces", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-variation-settings: "opsz" 72, "SOFT" 65;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-variation-settings: "opsz" 72, "SOFT" 80;
+}
+
+/* Soft atelier background blends */
+.lm-atelier-bg {
+  background-color: var(--color-cream-warm);
+  background-image:
+    radial-gradient(64% 68% at 10% 14%, rgba(247, 220, 218, 0.72) 0%, rgba(247, 220, 218, 0) 68%),
+    radial-gradient(56% 62% at 92% 18%, rgba(236, 227, 246, 0.75) 0%, rgba(236, 227, 246, 0) 70%),
+    radial-gradient(60% 58% at 76% 92%, rgba(223, 236, 226, 0.75) 0%, rgba(223, 236, 226, 0) 70%),
+    radial-gradient(45% 48% at 22% 88%, rgba(255, 229, 153, 0.28) 0%, rgba(255, 229, 153, 0) 70%);
+}
+
+.lm-meadow-bg {
+  background-color: #FEF7F2;
+  background-image:
+    radial-gradient(52% 65% at 14% 80%, rgba(247, 220, 218, 0.85) 0%, rgba(247, 220, 218, 0) 72%),
+    radial-gradient(48% 60% at 86% 24%, rgba(236, 227, 246, 0.88) 0%, rgba(236, 227, 246, 0) 72%),
+    radial-gradient(52% 58% at 52% 96%, rgba(223, 236, 226, 0.78) 0%, rgba(223, 236, 226, 0) 70%),
+    radial-gradient(36% 42% at 50% 6%, rgba(255, 229, 153, 0.36) 0%, rgba(255, 229, 153, 0) 72%);
+}
+
+/* Header animated pastel silk wash */
+.lm-header-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(247, 220, 218, 0.34) 0%,
+    rgba(255, 251, 244, 0.15) 28%,
+    rgba(236, 227, 246, 0.38) 54%,
+    rgba(223, 236, 226, 0.34) 78%,
+    rgba(247, 220, 218, 0.34) 100%
+  );
+  background-size: 220% 100%;
+  animation: lm-silk-shift 14s ease-in-out infinite;
+}
+
+/* Delicate stitched announcement ticker sheen */
+.lm-announcement-bg {
+  background: linear-gradient(90deg, #1c1c17 0%, #2c211f 48%, #1c1c17 100%);
+  background-size: 200% 100%;
+  animation: lm-silk-shift 12s ease-in-out infinite;
+}
+
+/* Tactile button sheen sweep on hover */
+.lm-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.lm-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 72%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.lm-btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Centered growing underline for nav links */
+.lm-nav-link {
+  position: relative;
+}
+
+.lm-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #d48c87, #972b19, #9681bc);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lm-nav-link:hover::after,
+.lm-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@keyframes lm-silk-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes lm-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lm-hero-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lm-portrait-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes lm-aura-breathe {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08) translate3d(10px, -8px, 0);
+    opacity: 0.82;
+  }
+}
+
+@keyframes lm-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(8deg);
+  }
+}
+
+@keyframes lm-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, 9px, 0) rotate(-7deg);
+  }
+}
+
+@keyframes lm-sway-gentle {
+  0%,
+  100% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(5deg) translate3d(3px, -5px, 0);
+  }
+}
+
+@keyframes lm-drift-thread {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(16px, -6px, 0);
+  }
+}
+
+@keyframes lm-stitch-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes lm-petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, 78px, 0) rotate(130deg);
+  }
+}
+
+@keyframes lm-spin-whisper {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lm-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.16) rotate(12deg);
+  }
+}
+
+.animate-hero-rise {
+  animation: lm-hero-rise 680ms cubic-bezier(0.18, 0.72, 0.2, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: lm-hero-rise 720ms cubic-bezier(0.18, 0.72, 0.2, 1) 120ms both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: lm-hero-rise 740ms cubic-bezier(0.18, 0.72, 0.2, 1) 230ms both;
+}
+
+.animate-hero-reveal {
+  animation: lm-hero-reveal 820ms cubic-bezier(0.18, 0.72, 0.2, 1) 60ms both;
+}
+
+.animate-portrait-float {
+  animation: lm-portrait-float 8s ease-in-out infinite;
+}
+
+.animate-aura-breathe {
+  animation: lm-aura-breathe 12s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: lm-float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: lm-float-alt 11s ease-in-out infinite;
+}
+
+.animate-sway-gentle {
+  transform-origin: center bottom;
+  animation: lm-sway-gentle 7.5s ease-in-out infinite;
+}
+
+.animate-drift-thread {
+  animation: lm-drift-thread 14s ease-in-out infinite;
+}
+
+.animate-stitch-flow {
+  animation: lm-stitch-flow 4.8s linear infinite;
+}
+
+.animate-petal-drift {
+  animation: lm-petal-drift 9.5s ease-in-out infinite;
+}
+
+.animate-spin-whisper {
+  animation: lm-spin-whisper 34s linear infinite;
+}
+
+.animate-twinkle {
+  animation: lm-twinkle 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle-delayed {
+  animation: lm-twinkle 5.4s ease-in-out 1.6s infinite;
+}
+
+.lm-scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lm-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-header-shimmer,
+  .lm-announcement-bg,
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-reveal,
+  .animate-portrait-float,
+  .animate-aura-breathe,
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-sway-gentle,
+  .animate-drift-thread,
+  .animate-stitch-flow,
+  .animate-petal-drift,
+  .animate-spin-whisper,
+  .animate-twinkle,
+  .animate-twinkle-delayed {
+    animation: none !important;
+  }
+  .lm-btn-sheen::after {
+    display: none;
+  }
+  .lm-scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

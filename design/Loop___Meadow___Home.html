@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loop &amp; Meadow — Handmade Crochet Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb30c67ad7c1201e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'marigold': '#F4B942',
+        'sage': '#9CC0A7',
+        'coral': '#F28B76',
+        'periwinkle': '#A4C9FB',
+        'butter': '#FFE599',
+        'ink': '#1C1C17',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'light-primary': '#972B19',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B8432E',
+        'light-on-primary-container': '#FFE6E1',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEC24A',
+        'light-on-secondary-container': '#1C1C17',
+        'light-tertiary': '#2E547F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#476C98',
+        'light-on-tertiary-container': '#E1ECFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F1',
+        'light-on-background': '#1C1C17',
+        'light-surface': '#FDF9F1',
+        'light-surface-dim': '#DDDAD2',
+        'light-surface-bright': '#FDF9F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#F1EDE6',
+        'light-surface-container-high': '#ECE8E0',
+        'light-surface-container-highest': '#E6E2DA',
+        'light-on-surface': '#1C1C17',
+        'light-surface-variant': '#FCDBD5',
+        'light-on-surface-variant': '#58413D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#1C1C17',
+        'light-inverse-surface': '#31302B',
+        'light-inverse-on-surface': '#F4F0E8',
+        'light-inverse-primary': '#FFB4A5',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650900',
+        'dark-primary-container': '#B8432E',
+        'dark-on-primary-container': '#FFE6E1',
+        'dark-secondary': '#F8BD45',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#BC8709',
+        'dark-on-secondary-container': '#322200',
+        'dark-tertiary': '#A4C9FB',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#476C98',
+        'dark-on-tertiary-container': '#E1ECFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14130F',
+        'dark-on-background': '#E6E2DA',
+        'dark-surface': '#14130F',
+        'dark-surface-dim': '#14130F',
+        'dark-surface-bright': '#3A3934',
+        'dark-surface-container-lowest': '#0F0E0A',
+        'dark-surface-container-low': '#1C1C17',
+        'dark-surface-container': '#20201B',
+        'dark-surface-container-high': '#2B2A25',
+        'dark-surface-container-highest': '#363530',
+        'dark-on-surface': '#E6E2DA',
+        'dark-surface-variant': '#58413D',
+        'dark-on-surface-variant': '#DFBFB9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58413D',
+        'dark-inverse-surface': '#E6E2DA',
+        'dark-inverse-on-surface': '#31302B',
+        'dark-inverse-primary': '#A83824',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Strip -->
+  <div class="bg-ink text-light-surface border-b border-light-outline-variant px-8 py-2 flex items-center justify-between">
+    <span class="text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">FREE COTTON STORAGE TOTE ON ORDERS OVER ₹2,999</span>
+    <span class="text-label-sm uppercase hidden sm:inline" data-design-text-token="label-sm">100% COMBED COTTON &amp; MERINO · HAND-CROCHETED</span>
+  </div>
+
+  <!-- Shared Top Navigation Shell -->
+  <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-8 py-4 flex items-center justify-between gap-6">
+      <a href="../loop-home/LoopHome.html" class="font-display text-headline-md tracking-tight text-ink uppercase">
+        <span data-design-text-token="headline-md">Loop &amp; Meadow</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="../loop-home/LoopHome.html" aria-current="page" class="font-label text-label-lg text-ink border-b-2 border-ink pb-0.5">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-ink transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Catalogue</span>
+        </a>
+        <a href="../loop-patterns/LoopPatterns.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-ink transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Patterns &amp; Care</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../loop-catalogue/LoopCatalogue.html" aria-label="Search crochet catalogue" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-marigold transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
+        </a>
+        <button id="bag-button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-marigold">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count" class="tabular-nums" data-design-text-token="label-lg">Bag (2)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section: Twin Arched Plates + Display Headline & Quick-Shop Pills -->
+    <section class="max-w-[1440px] mx-auto px-8 pt-8 pb-12 border-b border-light-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-8">
+        <div class="lg:col-span-8">
+          <span class="text-label-sm uppercase text-light-primary block mb-3" data-design-text-token="label-sm">SMALL-BATCH HANDMADE CROCHET STUDIO</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-ink text-balance">Handmade crochet for closets, couches, and playrooms.</h1>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Finished granny-square cardigans, sturdy cotton market totes, and washable amigurumi plushies stitched in small weekly drops.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="../loop-catalogue/LoopCatalogue.html" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center rounded-full bg-light-surface-container-lowest text-ink border border-light-outline-variant px-4 py-1.5 font-label text-label-lg hover:bg-marigold transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Bags &amp; Totes</span>
+            </a>
+            <a href="../loop-catalogue/LoopCatalogue.html" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center rounded-full bg-light-surface-container-lowest text-ink border border-light-outline-variant px-4 py-1.5 font-label text-label-lg hover:bg-sage transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Wearables</span>
+            </a>
+            <a href="../loop-catalogue/LoopCatalogue.html" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center rounded-full bg-light-surface-container-lowest text-ink border border-light-outline-variant px-4 py-1.5 font-label text-label-lg hover:bg-coral transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Amigurumi</span>
+            </a>
+            <a href="../loop-catalogue/LoopCatalogue.html" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center rounded-full bg-light-surface-container-lowest text-ink border border-light-outline-variant px-4 py-1.5 font-label text-label-lg hover:bg-periwinkle transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Home Throws</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Twin Arched Hero Plates -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="relative border border-light-outline-variant bg-butter rounded-t-full overflow-hidden aspect-[4/3]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1LHiMJdR5st9ggSwP3eQ18pwtRAiNYnGb9xQd8D94Ck1A0gasxmiP5IhxwLYgNiVxqX7gdrJ-cxGiqlG4jK4_JSZk2wOwf8ZTTCJC01-sm-iwcEHKw9BSECQBD-xi-afCXAkVliGNr1kTalaUA-lx8JLKmNl5iiPM-CBeaNmqXodW-w9-erD8WLoJyP1DMZce6RnlgByIdx4StJ-QIPICK6nyFfAC5eKkaHPxrHQLn62CatV0cH2VTd7B" alt="Woman wearing a handmade granny-square crochet cardigan and holding a woven market tote" class="w-full h-full object-cover object-top" data-stitch-original-src="82dc5e5e4640c207===../../images/crochet_hero_left.jpg">
+          <div class="bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-3 flex items-center justify-between">
+            <span class="text-label-sm uppercase text-ink" data-design-text-token="label-sm">01 · GRANNY CARDIGANS &amp; MARKET TOTES</span>
+            <a href="../loop-catalogue/LoopCatalogue.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Shop Wearables →</a>
+          </div>
+        </div>
+        <div class="relative border border-light-outline-variant bg-sage rounded-t-full overflow-hidden aspect-[4/3]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAf58gdpt-hOrSPOMmt02fq8cYZYo5y-Xq5LR5HrQ-Erq1bZwAW4pS1IFmDILKE_IHTlvjM0O486bIcmGLHJBLQEsvyinw2M-kNAeQAUcL-cDkBLTNhtoAudXtLhqIQI5-94PifZA5KpvCjeYn1zhAcNR1i_oQ-HUDn4qRa4vq0dPAIzRTPxeKVvYmAavjPx_cPRIg7lhRMzpAiDiI807qOQYBnr585VeMlVe7qKPHZhJwrtHO_JTFamp-X1g" alt="Handmade crochet amigurumi bear and frog plushies beside a ribbed beanie" class="w-full h-full object-cover" data-stitch-original-src="15c222ce1d0a2807===../../images/crochet_hero_right.jpg">
+          <div class="bg-light-surface-container-lowest border-t border-light-outline-variant px-6 py-3 flex items-center justify-between">
+            <span class="text-label-sm uppercase text-ink" data-design-text-token="label-sm">02 · WASHABLE AMIGURUMI &amp; BEANIES</span>
+            <a href="../loop-catalogue/LoopCatalogue.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Shop Plushies →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Middle Band + Right Discovery Rail -->
+    <section class="max-w-[1440px] mx-auto px-8 py-12 border-b border-light-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Story Block (4 cols) -->
+        <div class="lg:col-span-4 bg-light-surface-container-low border border-light-outline-variant p-8 flex flex-col justify-between gap-6">
+          <div>
+            <span class="text-label-sm uppercase text-light-primary block mb-2" data-design-text-token="label-sm">TIGHT-TENSION CRAFTSMANSHIP</span>
+            <h2 class="font-headline text-headline-lg text-ink mb-4 text-balance" data-design-text-token="headline-lg">Every stitch blocked, steamed, and built to last.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We crochet with OEKO-TEX certified combed cotton and mulesing-free merino, reinforcing tote straps and sewing safety eyes securely for everyday play.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="../loop-catalogue/LoopCatalogue.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary border border-light-outline-variant px-6 py-3 font-label text-label-lg hover:bg-ink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Browse Full Catalogue</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center Framed Photo (4 cols) -->
+        <div class="lg:col-span-4 border border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between">
+          <div class="px-5 py-3 border-b border-light-outline-variant flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Waffle-Stitch Throws</span>
+            <span class="text-label-sm uppercase text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">FIG. 02</span>
+          </div>
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9UAxGLJytutZ8Y-ZPCy8wp12PcxAF_ypglc34qWTmjoNAi07ArUxry1NFK7K9ygEl6yZ5SkoWDA-WpcSPQKmAOmVTRqK6LlXGAZmUDENy0x3E-YBqOv9V3pA5u-JHj0gwzmJC_fVeAwv8OITLm-v8FAYrLXTmSZSyOFj-OciWwC_jPsyzo9Ki_yjafkyl250x9baOGfexcX69SIGcFCp0WPiiv2WtDrXYZFq013BD-YyvXBs_yi7_CSiJI5ko" alt="Handmade terracotta and cream waffle-stitch crochet throw blanket on wooden chair" class="w-full h-full object-cover" data-stitch-original-src="f95456240a23281e===../../images/crochet_blanket_throw.jpg">
+          </div>
+          <div class="px-5 py-3 border-t border-light-outline-variant bg-butter">
+            <span class="text-label-sm text-ink uppercase" data-design-text-token="label-sm">MACHINE WASH COLD · FLAT DRY</span>
+          </div>
+        </div>
+
+        <!-- Right Pocket & Filter Rail (4 cols) -->
+        <aside class="lg:col-span-4 border border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between">
+          <div class="p-5 border-b border-light-outline-variant bg-periwinkle">
+            <span class="text-label-sm uppercase text-ink block mb-1" data-design-text-token="label-sm">QUICK DIRECTORY</span>
+            <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Shop by Yarn &amp; Stitch</h3>
+          </div>
+          <ul class="divide-y divide-light-outline-variant flex-1">
+            <li>
+              <a href="../loop-catalogue/LoopCatalogue.html" class="px-5 py-4 flex items-center justify-between hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Combed Pima Cotton</span>
+                <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">12 PIECES</span>
+              </a>
+            </li>
+            <li>
+              <a href="../loop-catalogue/LoopCatalogue.html" class="px-5 py-4 flex items-center justify-between hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Chunky Merino Wool</span>
+                <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 PIECES</span>
+              </a>
+            </li>
+            <li>
+              <a href="../loop-catalogue/LoopCatalogue.html" class="px-5 py-4 flex items-center justify-between hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Daisy Granny Squares</span>
+                <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">9 PIECES</span>
+              </a>
+            </li>
+            <li>
+              <a href="../loop-catalogue/LoopCatalogue.html" class="px-5 py-4 flex items-center justify-between hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Plush Chenille Toys</span>
+                <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 PIECES</span>
+              </a>
+            </li>
+          </ul>
+          <div class="p-5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../loop-patterns/LoopPatterns.html" class="font-label text-label-lg text-light-primary flex items-center justify-between hover:underline">
+              <span data-design-text-token="label-lg">Explore Pattern &amp; Care Library</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4-Way Crochet Category Hue Block Mosaic -->
+    <section class="border-b border-light-outline-variant">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="../loop-catalogue/LoopCatalogue.html" class="bg-marigold text-ink border-b lg:border-b-0 sm:border-r border-light-outline-variant p-8 flex flex-col justify-between min-h-[220px] hover:bg-butter transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">01 · BAGS &amp; TOTES</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-md text-ink mb-1" data-design-text-token="headline-md">Market &amp; Daisy Totes</h3>
+            <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">Double-strapped cotton carryalls with lined pockets.</p>
+          </div>
+        </a>
+
+        <a href="../loop-catalogue/LoopCatalogue.html" class="bg-sage text-ink border-b lg:border-b-0 lg:border-r border-light-outline-variant p-8 flex flex-col justify-between min-h-[220px] hover:bg-butter transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">02 · WEARABLES</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-md text-ink mb-1" data-design-text-token="headline-md">Cardigans &amp; Bucket Hats</h3>
+            <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">Breathable cotton hats and cozy striped knitwear.</p>
+          </div>
+        </a>
+
+        <a href="../loop-catalogue/LoopCatalogue.html" class="bg-coral text-ink border-b sm:border-b-0 sm:border-r border-light-outline-variant p-8 flex flex-col justify-between min-h-[220px] hover:bg-butter transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">03 · AMIGURUMI</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-md text-ink mb-1" data-design-text-token="headline-md">Plush Bears &amp; Frogs</h3>
+            <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">Soft cotton-stuffed companions with embroidered faces.</p>
+          </div>
+        </a>
+
+        <a href="../loop-catalogue/LoopCatalogue.html" class="bg-periwinkle text-ink p-8 flex flex-col justify-between min-h-[220px] hover:bg-butter transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">04 · HOME &amp; THROWS</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-md text-ink mb-1" data-design-text-token="headline-md">Blankets &amp; Coasters</h3>
+            <p class="font-body text-body-sm text-ink" data-design-text-token="body-sm">Heirloom waffle throws and scalloped table sets.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bestsellers Catalogue Preview (4-Column Grid) -->
+    <section class="max-w-[1440px] mx-auto px-8 py-12 border-b border-light-outline-variant">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+        <div>
+          <span class="text-label-sm uppercase text-light-primary block mb-1" data-design-text-token="label-sm">FRESH OFF THE HOOK</span>
+          <h2 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Bestselling Crochet Pieces</h2>
+        </div>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-label text-label-lg text-ink border-b border-ink pb-0.5 hover:text-light-primary hover:border-light-primary" data-design-text-token="label-lg">
+          View All 9 Pieces →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Product 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between h-full">
+          <div>
+            <div class="aspect-square border-b border-light-outline-variant overflow-hidden bg-butter">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrApJCNPdBFxnB9pAw-_UKhE6mEY3mBWeHTyfOBRFOMgs9x8m5nqdwUlsnrFU-qf2MOXlePXK9-JatVYdYHWVPJg3ElSud4w3WBGFGjj1Aqra0_CSulrQoaXhBaCfOIL4xTDg2yKk-pbCYqEfNoprv4WqGVM66n1DqdZyge27WiIbZ1j8qWxMvuWfWZzAEY9Bz4YM905SvzW9WiIClwNpW77svsKTFHQg5__Dr8b_1kSWkYmwM3aNe74zxg" alt="Daisy Granny-Square Crochet Market Tote" class="w-full h-full object-cover" data-stitch-original-src="2e886899a9342719===../../images/crochet_bag_tote.jpg">
+            </div>
+            <div class="p-5 flex flex-col gap-2">
+              <span class="text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">BAGS · COMBED COTTON</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Daisy Market Tote</h3>
+                <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹1,899</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reinforced daisy-square tote with organic cotton lining.</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">15&#34; × 14&#34;</span>
+            <button type="button" data-add-bag="Daisy Market Tote" class="bg-light-primary text-light-on-primary border border-light-outline-variant px-4 py-2 font-label text-label-lg hover:bg-ink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Add to Bag</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between h-full">
+          <div>
+            <div class="aspect-square border-b border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuV3kdQGbElLvHSs_R6DqXphQd_wueMy3psQREUPpPnMQMHFcL5K3h5bWiUWv97gMwzwVV_sP-XVJsZ5J_bijSdnm6klzN2K2t8mTyNRyyF--jTmGaMXzw62IeDqFPwjh1TSgBrElsP_LfRiiSNEk2RxXI8GeQywA7CgB-6KOxxgZ9lfLVc4n2EbtFZqEyy-0D8OcludXPISXwtZwPjqSXDepeBD-s5TLAMLdZJ46OWlsORRT-W9F7unM" alt="Marigold &amp; Terracotta Striped Crochet Cardigan" class="w-full h-full object-cover" data-stitch-original-src="b00d72b8fbea3e6d===../../images/crochet_cardigan.jpg">
+            </div>
+            <div class="p-5 flex flex-col gap-2">
+              <span class="text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">WEARABLES · MERINO BLEND</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Marigold Cardigan</h3>
+                <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹4,499</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Relaxed boxy fit with horn buttons and ribbed cuffs.</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">XS – XXL</span>
+            <button type="button" data-add-bag="Marigold Cardigan" class="bg-light-primary text-light-on-primary border border-light-outline-variant px-4 py-2 font-label text-label-lg hover:bg-ink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Add to Bag</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between h-full">
+          <div>
+            <div class="aspect-square border-b border-light-outline-variant overflow-hidden bg-coral">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMJUN1SJbQTUwgBpCfh03dJ7obnWktlYfyOQckajeLRhY1CIUhJtzmTJU1tO7QqPAaaFU2yt5ADBwfLmUe2wUHgyhGy8tu8Zk-fqj5m2QRgoVfIsw0wwe0NmRlcRjVfOr26zbrVs0ntd2XBsYFmZna7iZ-TeSGQJ612ToeQLN0tCCc1UwGa-YeduXZteFvogj7J67dw-rkmR1Pp9B_Zr1wXH__zKRV9JleOz8k41fvD8VKX0XljJ93FAahlw" alt="Barnaby Crochet Amigurumi Bear with Scarf" class="w-full h-full object-cover" data-stitch-original-src="e99baf68bc3aa013===../../images/crochet_plush_bear.jpg">
+            </div>
+            <div class="p-5 flex flex-col gap-2">
+              <span class="text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">AMIGURUMI · ALL AGES</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Barnaby Plush Bear</h3>
+                <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹1,299</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Soft cotton-yarn bear with removable striped scarf.</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">9&#34; Tall</span>
+            <button type="button" data-add-bag="Barnaby Plush Bear" class="bg-light-primary text-light-on-primary border border-light-outline-variant px-4 py-2 font-label text-label-lg hover:bg-ink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Add to Bag</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between h-full">
+          <div>
+            <div class="aspect-square border-b border-light-outline-variant overflow-hidden bg-periwinkle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqAZmVg0ZbZoZygZ-Gtong3MQPxBx0e7qvaUHO6iGc2AEotd2wk-pgidLg7LjlX8kGc9MCXzkFWYRIg65THqACY_smpiXqKghCz_h-okGP6Fsvi3--8blLEXJlll32fjPD9vM2YuCy1kCra7YVJkLB9yyPb9zxRfwa9ddU6ycS9SjKWiU4_xsx9qV7hnN6MkX7HSXmMLYn9jzEflarRJr6Jlwhgn-Ar2dlobm9keVqAXMTLPGsNW52zp0Cwg" alt="Wavy Stripe Crochet Cotton Bucket Hat" class="w-full h-full object-cover" data-stitch-original-src="5839781d6a263ef5===../../images/crochet_bucket_hat.jpg">
+            </div>
+            <div class="p-5 flex flex-col gap-2">
+              <span class="text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">WEARABLES · PACKABLE</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Wavy Bucket Hat</h3>
+                <span class="font-label text-label-lg text-ink tabular-nums" data-design-text-token="label-lg">₹1,199</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Breezy mercerized cotton hat that folds flat in any bag.</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span class="text-label-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">S/M &amp; M/L</span>
+            <button type="button" data-add-bag="Wavy Bucket Hat" class="bg-light-primary text-light-on-primary border border-light-outline-variant px-4 py-2 font-label text-label-lg hover:bg-ink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Add to Bag</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pattern & Care Library Preview -->
+    <section class="max-w-[1440px] mx-auto px-8 py-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+        <div>
+          <span class="text-label-sm uppercase text-light-primary block mb-1" data-design-text-token="label-sm">PATTERN &amp; CARE LIBRARY</span>
+          <h2 class="font-headline text-headline-lg text-ink" data-design-text-token="headline-lg">Stitch Guides &amp; Garment Care</h2>
+        </div>
+        <a href="../loop-patterns/LoopPatterns.html" class="font-label text-label-lg text-ink border-b border-ink pb-0.5 hover:text-light-primary hover:border-light-primary" data-design-text-token="label-lg">
+          Open Pattern Library →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="../loop-patterns/LoopPatterns.html" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between hover:bg-butter transition-colors duration-state-change">
+          <div class="aspect-[4/3] border-b border-light-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSNDcudwBT9FqLcjCmVrpGJM0pIRTVh6W0oXfhkjw2LNZ81UHwOxcyQ7W3MFWyDevzs2HLgwQKLDuU4yZ2R2EiUjMUVcbOWXrgo68ARDIMGX6IJcAvQJg69m1xs4A3y8BF0K55CRCkPB37liD7x7Wtk_E6dAo1sKDsIYLZWf9CNsjsItT6_xS9JNzmd4LENLv9GdPQ-BCKtNFfjyRa-aAaVrt8mE5O6gPxSsRaIV0-BZ9Bg_17fBNaOAAPiYo" alt="Wooden crochet hooks and colourful cotton yarn skeins on workbench" class="w-full h-full object-cover" data-stitch-original-src="2a2919547b3df29b===../../images/crochet_studio_yarn.jpg">
+          </div>
+          <div class="p-6 flex flex-col gap-2">
+            <span class="text-label-sm uppercase text-light-primary tabular-nums" data-design-text-token="label-sm">01 · STITCH LIBRARY · 4 MIN READ</span>
+            <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Reading a Crochet Stitch Chart Without Guesswork</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Decode chains, double crochets, and magic rings at a glance.</p>
+          </div>
+        </a>
+
+        <a href="../loop-patterns/LoopPatterns.html" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between hover:bg-butter transition-colors duration-state-change">
+          <div class="aspect-[4/3] border-b border-light-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9UAxGLJytutZ8Y-ZPCy8wp12PcxAF_ypglc34qWTmjoNAi07ArUxry1NFK7K9ygEl6yZ5SkoWDA-WpcSPQKmAOmVTRqK6LlXGAZmUDENy0x3E-YBqOv9V3pA5u-JHj0gwzmJC_fVeAwv8OITLm-v8FAYrLXTmSZSyOFj-OciWwC_jPsyzo9Ki_yjafkyl250x9baOGfexcX69SIGcFCp0WPiiv2WtDrXYZFq013BD-YyvXBs_yi7_CSiJI5ko" alt="Waffle-stitch crochet throw blanket" class="w-full h-full object-cover" data-stitch-original-src="f95456240a23281e===../../images/crochet_blanket_throw.jpg">
+          </div>
+          <div class="p-6 flex flex-col gap-2">
+            <span class="text-label-sm uppercase text-light-primary tabular-nums" data-design-text-token="label-sm">02 · CARE &amp; WASHING · 3 MIN READ</span>
+            <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">How to Wash &amp; Flat-Block Cotton Crochet</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Keep cardigans and blankets crisp without stretching or pilling.</p>
+          </div>
+        </a>
+
+        <a href="../loop-patterns/LoopPatterns.html" class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between hover:bg-butter transition-colors duration-state-change">
+          <div class="aspect-[4/3] border-b border-light-outline-variant overflow-hidden bg-marigold">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD43WT6wOXhhsY81BwM1ANalVvfxfeh0QmrbrC9vyWzvM6wiLwZE6k9Njkamc_fyTTwUqR75X1WYQ3dM5ALSfni_5nWxyzAcbWox2Z4WUtvcqrFbSvZqRkdE2JJ1Qg6Z9OhecCivYpICk2fUwCIypcDrGcEYNrAYyk1maBJKCTJ5YLuiMkd_VJVvHVD4SdjA2AJlS7UkJerzoBPHYHZ2xf9tIq8bUDlivdbzZTBLV23op7-kw7iBVWUxdst" alt="Handmade sage green crochet frog plushie" class="w-full h-full object-cover" data-stitch-original-src="437291619b4bec26===../../images/crochet_plush_frog.jpg">
+          </div>
+          <div class="p-6 flex flex-col gap-2">
+            <span class="text-label-sm uppercase text-light-primary tabular-nums" data-design-text-token="label-sm">03 · BEGINNER PATTERN · 5 MIN READ</span>
+            <h3 class="font-headline text-headline-sm text-ink" data-design-text-token="headline-sm">Meadow Frog Amigurumi: Free Studio Pattern</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Step-by-step round counts using worsted cotton and a 3.5mm hook.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="bag-toast" hidden class="fixed bottom-6 right-6 z-40 bg-ink text-light-surface border border-light-outline-variant px-5 py-3 flex items-center gap-3">
+    <span class="material-symbols-outlined text-marigold" aria-hidden="true">check_circle</span>
+    <span id="bag-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Added to bag</span>
+  </div>
+
+  <!-- Shared Footer Shell -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-8 pt-12 pb-24 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="md:col-span-2 flex flex-col gap-3">
+        <span class="font-display text-headline-md uppercase text-ink" data-design-text-token="headline-md">Loop &amp; Meadow</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-prose" data-design-text-token="body-sm">
+          Handmade crochet bags, wearables, amigurumi plushies, and home throws crafted in small batches with natural fibers.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-light-primary mb-1" data-design-text-token="label-sm">SHOP</span>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">All Crochet</a>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Bags &amp; Totes</a>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Wearables</a>
+        <a href="../loop-catalogue/LoopCatalogue.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Amigurumi Plush</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-light-primary mb-1" data-design-text-token="label-sm">LIBRARY &amp; CARE</span>
+        <a href="../loop-patterns/LoopPatterns.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Pattern Library (6)</a>
+        <a href="../loop-patterns/LoopPatterns.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Washing &amp; Blocking</a>
+        <a href="../loop-patterns/LoopPatterns.html" class="font-body text-body-sm text-ink hover:underline" data-design-text-token="body-sm">Custom Color Orders</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bagCount = 2;
+      var bagLabel = document.getElementById('bag-count');
+      var toast = document.getElementById('bag-toast');
+      var toastText = document.getElementById('bag-toast-text');
+      var timer = null;
+
+      document.querySelectorAll('[data-add-bag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          bagLabel.textContent = 'Bag (' + bagCount + ')';
+          toastText.textContent = 'Added "' + btn.getAttribute('data-add-bag') + '" to bag';
+          toast.hidden = false;
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { toast.hidden = true; }, 2400);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
